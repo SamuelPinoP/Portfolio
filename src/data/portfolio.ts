@@ -46,7 +46,7 @@ export const portfolio: PortfolioData = {
       status: "Live production application with a no-sign-up demo",
       role: "Full-stack developer",
       summary:
-        "A production productivity and collaboration platform with tasks, notes, events, planning workflows, project chat, and an AI assistant that answers questions about your own work.",
+        "A production work-management and collaboration platform with tasks, tickets, notes, events, project chat, an AI agent that writes tickets and plans work you confirm, and an MCP server that AI apps such as Claude Code connect to.",
       description:
         "AI-Multi is a full-stack Next.js application backed by PostgreSQL and Prisma. It demonstrates production application work across UI, API routes, authorization, relational modeling, deployment, and debugging.",
       technologies: [
@@ -59,6 +59,8 @@ export const portfolio: PortfolioData = {
         "REST API routes",
         "Vercel",
         "Gemini API",
+        "MCP",
+        "OAuth 2.1",
         "Playwright",
         "GitHub CI/CD",
       ],
@@ -71,15 +73,17 @@ export const portfolio: PortfolioData = {
         "Recoverable deletion",
         "Attachment-enabled project chat",
         "Persistent database-backed data",
-        "AI assistant with tool calling, source links, and saved chats",
+        "AI agent that writes tickets and proposes changes you confirm",
+        "MCP server for AI apps, with OAuth 2.1 sign-in",
         "Guest workspace with sample data, no sign-up needed",
       ],
       engineeringHighlights: [
-        "Architected 70+ Next.js API route modules and 110+ HTTP handlers.",
-        "Modeled a 37-model Prisma/PostgreSQL schema over 59 migrations for tasks, notes, events, projects, chat, and collaboration.",
-        "Built an AI assistant on Gemini tool calling: six permission-checked, read-only tools, streamed answers with source links, saved chats, per-user cost caps, and prompt-injection defenses.",
+        "Architected 85+ Next.js API route modules and 130+ HTTP handlers.",
+        "Modeled a 45-model Prisma/PostgreSQL schema over 65 migrations for tasks, notes, events, projects, chat, and collaboration.",
+        "Built an AI agent on Gemini tool calling that writes tickets with acceptance criteria and estimates, and proposes tasks, notes and events that change nothing until the user confirms, with permission-checked tools, saved chats, per-user cost caps, prompt-injection defenses, and a 90+ case evaluation harness.",
+        "Built an MCP server with 19 tools behind an OAuth 2.1 authorization server (PKCE, client metadata documents, dynamic registration), so AI apps such as Claude Code, Codex, and VS Code can read and change a workspace with the user's consent.",
         "Opened the app to visitors with a guest workspace seeded with sample data, with guest limits enforced on the server.",
-        "Protected main with a CI pipeline that runs lint, type checks, 850+ automated tests (Playwright on production builds, unit tests in four time zones), and visual regression.",
+        "Protected main with a CI pipeline that runs lint, type checks, 1,500+ automated tests (Playwright on production builds, unit tests in five time zones), and visual regression.",
         "Deployed through a GitHub-integrated Vercel workflow and traced defects across UI, API, authorization, configuration, and database layers.",
       ],
       challenges: [
@@ -136,7 +140,7 @@ export const portfolio: PortfolioData = {
           title: "Architecture",
           body: [
             "The application uses Next.js App Router for the interface and API routes, Prisma for database access, and Neon PostgreSQL for production persistence.",
-            "The data layer includes 37 PostgreSQL models supporting tasks, notes, events, projects, planning, collaboration, file-backed communication, and the AI assistant's chats and usage log.",
+            "The data layer includes 45 PostgreSQL models supporting tasks, notes, events, projects, planning, collaboration, file-backed communication, and the AI assistant's chats and usage log.",
           ],
         },
         {
@@ -145,6 +149,7 @@ export const portfolio: PortfolioData = {
             "Role-based authorization separates Owner, Admin, and Editor permissions on the server so collaborative data is protected at the workflow level.",
             "GitHub-integrated Vercel deployment keeps production releases connected to normal source-control practices.",
             "The AI assistant calls the same permission filters as the app's API routes, validates every tool call with a Zod schema, and treats stored text as data, so the model only ever sees the signed-in person's own work.",
+            "The agent's write tools only build a proposal: the person ticks what to apply and the code applies it, so the model can't change data on its own.",
           ],
         },
         {
@@ -165,7 +170,7 @@ export const portfolio: PortfolioData = {
       title: "Multi Android Productivity Application",
       slug: "multi-android",
       eyebrow: "Native Android application",
-      timeframe: "Dec 2025 - Present",
+      timeframe: "Jun 2025 - Present",
       status: "In active development",
       role: "Android developer",
       summary:
